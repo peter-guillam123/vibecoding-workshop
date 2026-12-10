@@ -7,9 +7,9 @@ coding experience assumed.
 Live at
 [peter-guillam123.github.io/vibecoding-workshop](https://peter-guillam123.github.io/vibecoding-workshop).
 
-The session run by default is now the taster, `slg.html`: 24 slides
-for a single hands-on session of about forty minutes, with more to try
-afterwards. It began as a cut for the Senior Leadership Group, which is
+The session run by default is now the taster, `slg.html`: 27 slides.
+A single hands-on session of about forty minutes, more to try
+afterwards, and a three-slide extra on building beyond Canvas. It began as a cut for the Senior Leadership Group, which is
 where the file name comes from, and the QR code still points at it. It
 carries a map: a rail of parts in every footer, a full map on M, a
 contents page, tabs across the twelve builds, and `#N` links to any
@@ -61,6 +61,25 @@ stays on screen while people work.
 pre-flight: the deck itself is the clipboard.
 
 ## Changelog
+
+### 10 December 2026 - Part 5: beyond Canvas
+
+Three slides after the close, on the Hansard Beat Watcher: a tool for
+reporters built by ordinary Gemini chat inside Google Workspace (a
+Sheet, an Apps Script, an email and a Doc).
+
+- The conversation, animated: three bubbles arrive in turn, word by
+  word, with a typing indicator and a margin note beside each. The
+  words are Chris's compressed version of the real chat.
+- How it came together: the real Sheet (`images/hansard-sheet.png`)
+  beside four steps and the three refinements, and a strip saying what
+  it does now.
+- What it teaches: four habits on ink, and the Part 3 rule.
+
+Also: a Part 5 row on the contents page, "5 · Beyond Canvas" on the
+rail, and the map now lays out one column per part however many there
+are. Styles in sections 50 to 52. No timings are shown, because none
+were measured.
 
 ### 24 November 2026 - Why the site stopped publishing, and the fix
 

@@ -3562,10 +3562,12 @@ body.v2 .slide-foot .wm { display: none; }
 }
 .map-close:hover { color: var(--paper); }
 .map-close:focus-visible { outline: 3px solid var(--guardian-yellow); outline-offset: 3px; }
+/* One column per part, however many parts the deck has. */
 .map-parts {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: clamp(16px, 2vw, 32px);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.6vw, 28px);
 }
 .map-part {
   border-top: 1px solid rgba(244,239,230,0.22);
@@ -3653,7 +3655,7 @@ body.v2 .slide-foot .wm { display: none; }
   .map-slide { padding: 3px 8px; font-size: clamp(13px, 0.9vw, 16px); }
   .map-hint { margin-top: 12px; padding-top: 8px; }
 }
-@media (max-width: 1024px) { .map-parts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1024px) { .map-parts { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .map-parts { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .map-slide { transition: none; } }
 body.map-open deck-stage { filter: blur(2px); }
@@ -4409,4 +4411,261 @@ body.map-open deck-stage { filter: blur(2px); }
   line-height: 1.08;
   letter-spacing: -0.022em;
   max-width: 31ch;
+}
+
+/* ================================================================
+   PART 5 · BEYOND CANVAS (slg.html). Three slides: a conversation,
+   a process, four habits.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   50 · Chat. A conversation as a column of bubbles, mine on the
+   left in paper, Gemini's on the right in blue, with a margin note
+   in the space each bubble leaves. The bubbles arrive in turn and
+   their words rise in one at a time (data-split on the text); a
+   typing indicator holds Gemini's place before it answers. Marked
+   phrases get their yellow after the words have landed.
+   ---------------------------------------------------------------- */
+.slide--chat .slide-title { margin-bottom: 14px; }
+.slide--chat .slide-subtitle { font-size: 28px; margin-bottom: 18px; max-width: none; }
+.slide--chat .slide-body { justify-content: center; }
+.chat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.chat-row {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  column-gap: 44px;
+  align-items: center;
+}
+.chat-row.them { grid-template-columns: 360px 1fr; }
+.chat-row.them .bubble-cell { grid-column: 2; grid-row: 1; }
+.chat-row.them .chat-note { grid-column: 1; grid-row: 1; text-align: right; }
+.chat-row.short .bubble { justify-self: start; max-width: 1040px; }
+.bubble-cell { position: relative; }
+.bubble {
+  border-radius: 24px;
+  padding: 16px 30px 20px;
+  box-shadow: var(--shadow-card);
+}
+.bubble.me {
+  background: var(--paper-bright);
+  border: 1px solid var(--hairline);
+  border-bottom-left-radius: 6px;
+}
+.bubble.them {
+  background: var(--guardian-blue);
+  color: var(--paper);
+  border-bottom-right-radius: 6px;
+}
+.bubble-who {
+  font-family: var(--ui);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--news-red);
+  margin: 0 0 6px;
+}
+.bubble.them .bubble-who { color: var(--guardian-yellow); }
+.bubble-text {
+  font-family: var(--body);
+  font-size: 25px;
+  line-height: 1.42;
+  margin: 0;
+}
+.bubble.them .bubble-text strong { color: var(--guardian-yellow); font-weight: 700; }
+.chat-mark {
+  background-color: transparent;
+  background-image: linear-gradient(var(--guardian-yellow), var(--guardian-yellow));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 42%;
+  color: inherit;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.fx-armed .chat-mark { background-size: 0% 42%; }
+.fx-play .chat-mark { animation: chatMark 700ms var(--ease-out) var(--md, 0ms) both; }
+@keyframes chatMark { from { background-size: 0% 42%; } to { background-size: 100% 42%; } }
+.chat-note {
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.chat-note b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.chat-n {
+  display: block;
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--news-red);
+  margin-bottom: 6px;
+}
+/* The typing indicator sits where Gemini's bubble will start. At rest
+   (no JS, reduced motion, print) it isn't there at all. */
+.chat-dots {
+  position: absolute;
+  left: 0; top: 0;
+  display: flex;
+  gap: 8px;
+  padding: 18px 22px;
+  border-radius: 24px;
+  border-bottom-right-radius: 6px;
+  background: var(--guardian-blue);
+  opacity: 0;
+}
+.chat-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(244,239,230,0.85); }
+.fx-play .chat-dots { animation: chatDots 1500ms ease 2900ms both; }
+.fx-play .chat-dots i { animation: chatDot 800ms ease-in-out infinite; }
+.fx-play .chat-dots i:nth-child(2) { animation-delay: 140ms; }
+.fx-play .chat-dots i:nth-child(3) { animation-delay: 280ms; }
+@keyframes chatDots {
+  0%   { opacity: 0; transform: translateY(10px); }
+  14%  { opacity: 1; transform: none; }
+  86%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes chatDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.55; } 30% { transform: translateY(-6px); opacity: 1; } }
+@media print {
+  .chat-dots { display: none !important; }
+  .chat-mark { background-size: 100% 42% !important; animation: none !important; }
+}
+
+/* ----------------------------------------------------------------
+   51 · Works. The real thing on the left (a screenshot in a plain
+   frame, dissolving in), the steps that made it on the right, and
+   a strip beneath saying what it does. Seven columns and five.
+   ---------------------------------------------------------------- */
+.slide--works .slide-title { margin-bottom: 14px; }
+.slide--works .slide-subtitle { font-size: 28px; margin-bottom: 16px; max-width: none; }
+.slide--works .slide-body { justify-content: center; gap: 18px; display: flex; flex-direction: column; }
+.works {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: center;
+}
+.works-shot { margin: 0; }
+.works-frame {
+  border: 1px solid var(--paper-rule);
+  border-radius: 10px;
+  box-shadow: var(--shadow-frame);
+  background: #fff;
+}
+.works-frame img { width: 100%; height: auto; }
+.works-shot figcaption {
+  font-family: var(--ui);
+  font-size: 18px;
+  color: var(--ink-mute);
+  margin-top: 12px;
+}
+.works-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.works-steps > li { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; align-items: start; }
+.works-n {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--guardian-blue);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.works-steps > li:nth-child(3) .works-n { background: var(--news-red); }
+.works-steps h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 4px 0 4px;
+}
+.works-steps p {
+  font-family: var(--body);
+  font-size: 21px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.works-refined { list-style: none; margin: 2px 0 0; padding: 0; }
+.works-refined li {
+  position: relative;
+  padding-left: 24px;
+  font-family: var(--body);
+  font-size: 21px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.works-refined li::before { content: '→'; position: absolute; left: 0; color: var(--news-red); font-weight: 700; }
+.slide--works .act-setup { padding: 14px 30px; }
+.slide--works .act-steps li { font-size: 21px; }
+
+/* ----------------------------------------------------------------
+   52 · Lessons. The section's last word, on ink: four numbered
+   habits two by two, then one line under a yellow rule.
+   ---------------------------------------------------------------- */
+.slide.ink.slide--lessons .slide-title em { color: var(--guardian-yellow); }
+.slide--lessons .slide-title { max-width: none; margin-bottom: 44px; }
+.slide--lessons .slide-body { justify-content: center; }
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 72px;
+}
+.lessons li { border-top: 1px solid rgba(244,239,230,0.22); padding-top: 18px; }
+.lesson-n {
+  display: block;
+  font-family: var(--mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--guardian-yellow);
+  margin-bottom: 10px;
+}
+.lessons h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+  margin: 0 0 10px;
+}
+.lessons p {
+  font-family: var(--body);
+  font-size: 25px;
+  line-height: 1.42;
+  color: rgba(244,239,230,0.82);
+  margin: 0;
+  max-width: 34ch;
+}
+.lessons-close {
+  font-family: var(--display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.25;
+  color: var(--paper);
+  border-top: 3px solid var(--guardian-yellow);
+  padding-top: 20px;
+  margin: 44px 0 0;
+}
+@media (max-width: 1024px) {
+  .bubble, .works-frame { box-shadow: none !important; }
 }

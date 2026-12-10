@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibecoding taster</title>
 <link rel="preconnect" href="https://assets.guim.co.uk" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-11-24b">
+<link rel="stylesheet" href="styles.css?v=2026-12-10">
 </head>
 <body class="v2">
 
@@ -118,12 +118,12 @@
        and what happens. Titles echo the section openers on purpose.
        The note at the foot is for anyone reading alone.
        ============================================================ -->
-  <section class="slide slide--toc" data-title="Where we're going" data-label="Contents">
+  <section class="slide slide--toc" data-title="How the session runs" data-label="Contents">
     <div class="rule-band"></div>
 
     <p class="kicker" data-fx="rise" style="--d:60ms">The session</p>
     <h2 class="slide-title" data-split>How we'll spend the next 40 <em>minutes</em>.</h2>
-    <p class="slide-subtitle" data-fx="rise" style="--d:220ms">Four parts. Click any row to jump to it.</p>
+    <p class="slide-subtitle" data-fx="rise" style="--d:220ms">Four parts, and an extra. Click any row to jump to it.</p>
 
     <div class="slide-body">
       <ol class="toc">
@@ -132,9 +132,10 @@
         <li data-fx="rise" style="--d:520ms"><button type="button" class="toc-btn" data-goto="part-2-opener"><span class="toc-n">Part 2</span><span class="toc-title">Your own app<span class="toc-go" aria-hidden="true">→</span></span><span class="toc-time"><mark>25 minutes</mark></span><span class="toc-what">Build a more ambitious app with accurate live data.</span></button></li>
         <li data-fx="rise" style="--d:620ms"><button type="button" class="toc-btn" data-goto="part-3-opener"><span class="toc-n">Part 3</span><span class="toc-title">Taking the next step<span class="toc-go" aria-hidden="true">→</span></span><span class="toc-time">Optional</span><span class="toc-what">Ways to extend and improve your own app, now or later.</span></button></li>
         <li data-fx="rise" style="--d:720ms"><button type="button" class="toc-btn" data-goto="send-it-to-me"><span class="toc-n">Part 4</span><span class="toc-title">Wrapping up<span class="toc-go" aria-hidden="true">→</span></span><span class="toc-time">5 minutes</span><span class="toc-what">How to share what you made with me, and four things to take away.</span></button></li>
+        <li data-fx="rise" style="--d:820ms"><button type="button" class="toc-btn" data-goto="beyond-canvas"><span class="toc-n">Part 5</span><span class="toc-title">Beyond Canvas<span class="toc-go" aria-hidden="true">→</span></span><span class="toc-time">Extra</span><span class="toc-what">A tool for reporters, built by conversation inside Google Workspace.</span></button></li>
       </ol>
 
-      <p class="toc-note" data-fx="rise" style="--d:880ms"><strong>Reading this on your own?</strong> Press <kbd>M</kbd> at any time for a map of every slide, and use the labels along the foot of each one to jump between parts.</p>
+      <p class="toc-note" data-fx="rise" style="--d:980ms"><strong>Reading this on your own?</strong> Press <kbd>M</kbd> at any time for a map of every slide, and use the labels along the foot of each one to jump between parts.</p>
     </div>
 
     <div class="slide-foot">
@@ -1148,6 +1149,169 @@
     <div class="slide-foot">
       <span class="wm">Vibecoding taster</span>
       <span class="num">22 / NN</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 5 - BEYOND CANVAS. Three slides after the close, for a
+       longer session or for reading later: a real tool (the Hansard
+       Beat Watcher) built by conversation in ordinary Gemini chat,
+       living in Google Sheets rather than in Canvas.
+
+       Slide one is the conversation. The three messages are Chris's
+       own compressed version of a longer chat. They arrive in turn,
+       word by word, with a typing indicator before Gemini's reply,
+       and a margin note beside each names the move it makes. The
+       highlights draw in after the words have landed. Reduced motion
+       and print see the whole thing at rest.
+       ============================================================ -->
+  <section class="slide slide--chat" data-part="Part 5 · Beyond Canvas" data-part-short="5 · Beyond Canvas" data-part-time="Extra" data-title="A tool built by conversation" data-label="Beyond Canvas">
+    <div class="rule-band"></div>
+
+    <p class="kicker" data-fx="rise" style="--d:60ms">Part 5 · Beyond Canvas</p>
+    <h2 class="slide-title" data-split>Vibecoding beyond <em>Canvas</em>.</h2>
+    <p class="slide-subtitle" data-fx="rise" style="--d:220ms">Canvas makes apps you open in a window. The same way of working can build tools inside the software we already use. This one began as an ordinary chat with Gemini.</p>
+
+    <div class="slide-body">
+      <ol class="chat">
+        <li class="chat-row">
+          <div class="bubble me" data-fx="spring-up" style="--d:500ms">
+            <p class="bubble-who">Me</p>
+            <p class="bubble-text" data-split data-split-base="700" data-split-step="24">“I'm thinking of trying to build a tool that can tell a reporter when a word they are interested in is mentioned in Parliament. I want them to be able to keep a list of those words and if possible I want it to be <mark class="chat-mark" style="--md:2500ms">easily shared</mark>, <mark class="chat-mark" style="--md:2700ms">not too technical to use</mark>, and built <mark class="chat-mark" style="--md:2900ms">only using the tools we have in Workspace</mark> so it can be free and contained in our own ecosystem.”</p>
+          </div>
+          <p class="chat-note" data-fx="rise" style="--d:2500ms"><span class="chat-n">01</span><b>Say what you want, and your limits</b>Who it's for, and what it has to be built from.</p>
+        </li>
+        <li class="chat-row them">
+          <div class="bubble-cell">
+            <div class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bubble them" data-fx="spring-up" style="--d:4300ms">
+              <p class="bubble-who">Gemini</p>
+              <p class="bubble-text" data-split data-split-base="4500" data-split-step="24">“<strong>Yes, it is possible.</strong> We could create a Google Sheets template that you could share with reporters. We'll need to include a Google Apps Script that connects it to the Hansard API and can create a Google Doc of responses and email the person. Sound ok?”</p>
+            </div>
+          </div>
+          <p class="chat-note" data-fx="rise" style="--d:5700ms"><span class="chat-n">02</span><b>Find out if it can be done</b>One message, and you have a plan to react to.</p>
+        </li>
+        <li class="chat-row short">
+          <div class="bubble me" data-fx="spring-up" style="--d:6500ms">
+            <p class="bubble-who">Me</p>
+            <p class="bubble-text" data-split data-split-base="6700" data-split-step="28">“I've never used an Apps Script before. What is it and what can it do? You'll need to <mark class="chat-mark" style="--md:7500ms">talk me through all this step by step</mark>!”</p>
+          </div>
+          <p class="chat-note" data-fx="rise" style="--d:7500ms"><span class="chat-n">03</span><b>Say what you don't know</b>Then it teaches as it builds.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="slide-foot">
+      <span class="wm">Vibecoding taster · Part 5</span>
+      <span class="num">24 / NN</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Slide two: how it came together, and what it is. The picture
+       is the real Sheet, cropped. The steps are the build as it
+       went; the three refinements are the ones from the chat. The
+       strip at the foot says what the finished thing does, taken
+       from the Sheet's own instructions. No timings: none were
+       measured.
+       ============================================================ -->
+  <section class="slide slide--works" data-title="How the Hansard tool came together" data-label="How it came together">
+    <div class="rule-band"></div>
+
+    <p class="kicker" data-fx="rise" style="--d:60ms">Part 5 · Beyond Canvas · How it came together</p>
+    <h2 class="slide-title" data-split>From a chat to a working <em>tool</em>.</h2>
+    <p class="slide-subtitle" data-fx="rise" style="--d:220ms">Gemini wrote the script and talked me through every step, down to which menu to click. My part was to try it, notice what was wrong and say so.</p>
+
+    <div class="slide-body">
+      <div class="works">
+        <figure class="works-shot" data-fx="rise" style="--d:320ms">
+          <div class="works-frame" data-fx="photo" style="--d:420ms"><img src="images/hansard-sheet.png" alt="The Hansard Beat Watcher: a Google Sheet with a settings panel, a list of watched topics and speakers with tick boxes, set-up instructions in five steps, and a yellow panel of guardrails." width="1608" height="786"></div>
+          <figcaption>The Hansard Beat Watcher. It is a Google Sheet, and nothing else.</figcaption>
+        </figure>
+
+        <ol class="works-steps">
+          <li data-fx="rise" style="--d:460ms">
+            <span class="works-n">1</span>
+            <div><h3>Start with a blank Sheet</h3><p>It becomes the control panel: a list of the words, phrases and speakers to watch.</p></div>
+          </li>
+          <li data-fx="rise" style="--d:580ms">
+            <span class="works-n">2</span>
+            <div><h3>Paste in the script</h3><p>Gemini writes the Apps Script and says exactly where it goes.</p></div>
+          </li>
+          <li data-fx="rise" style="--d:700ms">
+            <span class="works-n">3</span>
+            <div><h3>Use it, then say what's wrong</h3>
+              <ul class="works-refined">
+                <li>Check three times a day, not all day</li>
+                <li>Treat several words as one exact phrase</li>
+                <li>Pick an MP or peer from a list you can search</li>
+              </ul>
+            </div>
+          </li>
+          <li data-fx="rise" style="--d:820ms">
+            <span class="works-n">4</span>
+            <div><h3>Share it</h3><p>One link, and a colleague has a copy of their own.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="act-setup" data-fx="rise" style="--d:960ms">
+        <span class="act-setup-lead">What it does now</span>
+        <ol class="act-steps">
+          <li><span class="act-step-n">1</span><span>Checks Hansard at 7am, noon and 6pm</span></li>
+          <li><span class="act-step-n">2</span><span>Emails you the passage when a watched word is new</span></li>
+          <li><span class="act-step-n">3</span><span>Keeps a rolling Doc you can add to a Gemini Notebook</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="wm">Vibecoding taster · Part 5</span>
+      <span class="num">25 / NN</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Slide three: what it teaches. Four habits, each tied back to
+       a moment in the chat, and the deck's own rule to finish:
+       check it before anyone relies on it. The deck's last slide.
+       ============================================================ -->
+  <section class="slide ink slide--lessons" data-title="Four habits it teaches" data-label="What it teaches us">
+    <div class="rule-band"></div>
+
+    <p class="kicker" data-fx="rise" style="--d:60ms">Part 5 · Beyond Canvas · What it teaches us</p>
+    <h2 class="slide-title" data-split>Four habits, whatever you're <em>building</em>.</h2>
+
+    <div class="slide-body">
+      <ol class="lessons">
+        <li data-fx="rise" style="--d:320ms">
+          <span class="lesson-n">01</span>
+          <h3>Ask if it's possible</h3>
+          <p>Say what you want and what it has to work within. Finding out costs one message.</p>
+        </li>
+        <li data-fx="rise" style="--d:440ms">
+          <span class="lesson-n">02</span>
+          <h3>Scope it by talking</h3>
+          <p>You don't need a specification. The project takes its shape in the conversation.</p>
+        </li>
+        <li data-fx="rise" style="--d:560ms">
+          <span class="lesson-n">03</span>
+          <h3>Let it guide you through what's new</h3>
+          <p>I had never used Apps Script. Say so, and ask to be taken through it step by step.</p>
+        </li>
+        <li data-fx="rise" style="--d:680ms">
+          <span class="lesson-n">04</span>
+          <h3>Refine it as you go</h3>
+          <p>The first version worked. The useful one came from using it and saying what was wrong.</p>
+        </li>
+      </ol>
+
+      <p class="lessons-close" data-fx="rise" style="--d:860ms">And the rule from Part 3 still holds. If it's wrong, it's yours: check what it sends against Hansard before anyone relies on it.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="wm">Vibecoding taster · Part 5</span>
+      <span class="num">26 / NN</span>
     </div>
   </section>
 

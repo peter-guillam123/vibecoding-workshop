@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibecoding taster</title>
 <link rel="preconnect" href="https://assets.guim.co.uk" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026-12-10">
+<link rel="stylesheet" href="styles.css?v=2026-12-10b">
 </head>
 <body class="v2">
 
@@ -148,12 +148,13 @@
        Pre-flight. Three steps, and a looping demo of the two people
        get lost on. First Canvas: + turns to x, menu, More tools,
        Canvas, and the Canvas chip appears. Then the model: click the
-       model name, and pick Everyday help (4 Hydrogen), the quickest.
+       model name, which starts on Auto, and pick Everyday help
+       (4 Hydrogen), the quickest.
        Built in HTML and CSS rather than video, so it's sharp on a
        projector. Reduced motion and print get a still with both menus
        open and the right choices marked. The demo is hidden from
        screen readers; steps 02 and 03 say the same in words. Model
-       names as they stood in Gemini on 24 November 2026.
+       names as they stood in Gemini on 10 December 2026.
        ============================================================ -->
   <section class="slide slide--preflight" data-title="Open Gemini, set it up" data-label="Pre-flight">
     <div class="rule-band"></div>
@@ -183,8 +184,8 @@
           <li class="pf-step" data-fx="rise" style="--d:580ms">
             <span class="pf-num">03</span>
             <div class="pf-main">
-              <h3>Check the model</h3>
-              <p>The prompt box should say <strong>4 Hydrogen</strong>. If it doesn't, click the model's name and pick <strong>Everyday help</strong>. It's the quickest, which is what we want today.</p>
+              <h3>Pick the model</h3>
+              <p>Click the model's name in the prompt box, which probably says <strong>Auto</strong>, and pick <strong>Everyday help</strong>. It's the quickest, which is what we want today.</p>
             </div>
           </li>
         </ol>
@@ -194,7 +195,7 @@
             <span class="gx-btn"><svg class="gx-plus" viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span>
             <span class="gx-chip"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="3" width="13" height="13" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>Canvas</span>
             <span class="gx-ph">Ask Gemini</span>
-            <span class="gx-model">4 Hydrogen<svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="gx-model"><span class="gx-model-txt"><span class="gx-m-auto">Auto</span><span class="gx-m-pick">Hydrogen</span></span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
 
           <div class="gx-menu">
@@ -215,9 +216,12 @@
           </div>
 
           <div class="gx-models">
+            <span class="gx-opt gx-opt-auto"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Auto</b><small>Adapts to your needs</small></span></span>
             <span class="gx-opt gx-opt-on"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Everyday help</b><small>4 Hydrogen</small></span></span>
-            <span class="gx-opt"><i></i><span><b>Complex problems</b><small>4 Hydrogen Thinking</small></span></span>
-            <span class="gx-opt"><i></i><span><b>Deeper analysis</b><small>4 Neon</small></span><em>New</em></span>
+            <span class="gx-opt"><i></i><span><b>Deeper analysis</b><small>4 Neon</small></span></span>
+            <span class="gx-opt"><i></i><span><b>Code &amp; complex work</b><small>4 Carbon</small></span></span>
+            <span class="gx-rule"></span>
+            <span class="gx-opt"><i></i><span><b>Thinking level</b></span><em>›</em></span>
           </div>
 
           <svg class="gx-cursor" viewBox="0 0 24 24" width="38" height="38"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#121212" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>

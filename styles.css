@@ -4247,10 +4247,12 @@ body.map-open deck-stage { filter: blur(2px); }
 
    The steps become compact rows, numeral left and words right, so
    three fit beside the demo. The demo gains the model menu: after
-   the Canvas chip appears, the pointer clicks the model's name, a
-   panel of three choices opens, and it picks the first. Fifteen
-   seconds a loop. At rest (reduced motion, print) both menus sit
-   open with the right choices marked.
+   the Canvas chip appears, the pointer clicks the model's name, which
+   reads Auto, a panel of four models opens, and it picks the second,
+   Everyday help. The name changes to Hydrogen. Fifteen seconds a
+   loop. At rest (reduced motion, print) both menus sit open with the
+   right choices marked, so the + menus are a little narrower here
+   than in the first edition to leave the model panel room.
    ---------------------------------------------------------------- */
 .pf-steps--three { gap: 16px; }
 .pf-steps--three .pf-step {
@@ -4275,10 +4277,15 @@ body.map-open deck-stage { filter: blur(2px); }
   margin-right: -12px;
 }
 .gx--v2 .gx-model svg { transform: rotate(180deg); }
+.gx--v2 .gx-menu { width: 326px; }
+.gx--v2 .gx-sub  { left: 368px; width: 230px; }
+.gx-model-txt { display: inline-flex; }
+.gx-model-txt > span { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 140px; }
+.gx-model-txt > .gx-m-auto { max-width: 0; opacity: 0; }
 .gx-models {
   position: absolute;
-  right: 44px; top: 140px;
-  width: 310px;
+  right: 36px; top: 140px;
+  width: 298px;
   background: #fff;
   border-radius: 22px;
   box-shadow: 0 10px 34px rgba(30,60,120,0.16);
@@ -4291,15 +4298,16 @@ body.map-open deck-stage { filter: blur(2px); }
   grid-template-columns: 28px 1fr auto;
   align-items: center;
   column-gap: 8px;
-  min-height: 60px;
+  min-height: 58px;
   padding: 0 12px;
   border-radius: 14px;
   border: 2.5px solid transparent;
 }
 .gx-opt b { display: block; font-size: 21px; font-weight: 400; line-height: 1.2; color: #1f1f1f; }
 .gx-opt small { display: block; font-size: 17px; line-height: 1.2; color: #80868b; }
-.gx-opt em { font-style: normal; font-size: 15px; background: #ececec; border-radius: 999px; padding: 4px 10px; }
+.gx-opt em { font-style: normal; font-size: 24px; color: #5f6368; }
 .gx-opt-on { border-color: #1f1f1f; }
+.gx-opt-auto svg { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-deck-active] .gx--v2 .gx-cursor { animation: gx2Cursor 15s ease-in-out infinite both; }
@@ -4315,6 +4323,10 @@ body.map-open deck-stage { filter: blur(2px); }
   [data-deck-active] .gx--v2 .gx-model svg { animation: gx2Chev 15s ease infinite both; }
   [data-deck-active] .gx--v2 .gx-models { animation: gx2Models 15s ease infinite both; }
   [data-deck-active] .gx--v2 .gx-opt-on { animation: gx2Opt    15s ease infinite both; }
+  [data-deck-active] .gx--v2 .gx-opt-on svg   { animation: gx2TickOn  15s ease infinite both; }
+  [data-deck-active] .gx--v2 .gx-opt-auto svg { animation: gx2TickOff 15s ease infinite both; }
+  [data-deck-active] .gx--v2 .gx-m-pick { animation: gx2NamePick 15s ease infinite both; }
+  [data-deck-active] .gx--v2 .gx-m-auto { animation: gx2NameAuto 15s ease infinite both; }
 }
 @keyframes gx2Cursor {
   0%    { transform: translate(700px, 440px); opacity: 0; }
@@ -4325,20 +4337,20 @@ body.map-open deck-stage { filter: blur(2px); }
   12%   { transform: translate(92px, 98px); }
   20%   { transform: translate(220px, 480px); }
   22.7% { transform: translate(220px, 480px); }
-  30.7% { transform: translate(530px, 384px); }
-  32.7% { transform: translate(530px, 384px) scale(1); }
-  33.3% { transform: translate(530px, 384px) scale(0.8); }
-  34.7% { transform: translate(530px, 384px) scale(1); }
-  40%   { transform: translate(530px, 384px); }
+  30.7% { transform: translate(480px, 384px); }
+  32.7% { transform: translate(480px, 384px) scale(1); }
+  33.3% { transform: translate(480px, 384px) scale(0.8); }
+  34.7% { transform: translate(480px, 384px) scale(1); }
+  40%   { transform: translate(480px, 384px); }
   48.7% { transform: translate(800px, 94px); }
   49.4% { transform: translate(800px, 94px) scale(1); }
   50%   { transform: translate(800px, 94px) scale(0.8); }
   51%   { transform: translate(800px, 94px) scale(1); }
   53.3% { transform: translate(800px, 94px); }
-  59.3% { transform: translate(730px, 188px); }
-  61.4% { transform: translate(730px, 188px) scale(1); }
-  62%   { transform: translate(730px, 188px) scale(0.8); }
-  63.3% { transform: translate(730px, 188px) scale(1); opacity: 1; }
+  59.3% { transform: translate(760px, 244px); }
+  61.4% { transform: translate(760px, 244px) scale(1); }
+  62%   { transform: translate(760px, 244px) scale(0.8); }
+  63.3% { transform: translate(760px, 244px) scale(1); opacity: 1; }
   70.7% { transform: translate(800px, 320px); opacity: 0; }
   100%  { transform: translate(800px, 320px); opacity: 0; }
 }
@@ -4398,6 +4410,24 @@ body.map-open deck-stage { filter: blur(2px); }
   0%, 61.5%  { background: transparent; }
   62.3%      { background: #e8eefa; }
   64.7%, 100% { background: transparent; }
+}
+@keyframes gx2TickOn {
+  0%, 61.8%   { opacity: 0; }
+  62.6%, 100% { opacity: 1; }
+}
+@keyframes gx2TickOff {
+  0%, 61.8%   { opacity: 1; }
+  62.6%, 100% { opacity: 0; }
+}
+@keyframes gx2NamePick {
+  0%, 62.6%  { max-width: 0; opacity: 0; }
+  65%, 93%   { max-width: 140px; opacity: 1; }
+  96%, 100%  { max-width: 0; opacity: 0; }
+}
+@keyframes gx2NameAuto {
+  0%, 62.6%  { max-width: 140px; opacity: 1; }
+  65%, 93%   { max-width: 0; opacity: 0; }
+  96%, 100%  { max-width: 140px; opacity: 1; }
 }
 @media (max-width: 1024px) { .gx-models { box-shadow: none !important; } }
 

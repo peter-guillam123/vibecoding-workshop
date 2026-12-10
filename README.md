@@ -62,6 +62,17 @@ pre-flight: the deck itself is the clipboard.
 
 ## Changelog
 
+### 10 December 2026 - Gemini's model menu, again
+
+Gemini's menu now reads Auto, Everyday help (4 Hydrogen), Deeper
+analysis (4 Neon), Code & complex work (4 Carbon), then Thinking
+level. The setup slide matches it: step 03 is "Pick the model" (click
+the name, which probably says Auto, and pick Everyday help), and the
+demo opens on Auto, picks the second line and ends on Hydrogen. The +
+menus in the demo are a little narrower so all three panels sit side
+by side in print and with reduced motion. Copied from the model slide
+in the newsroom AI 101 deck.
+
 ### 10 December 2026 - Part 5: beyond Canvas
 
 An opener and three slides before the close, on the Hansard Beat Watcher: a tool for

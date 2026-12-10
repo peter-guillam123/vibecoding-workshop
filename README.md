@@ -7,7 +7,7 @@ coding experience assumed.
 Live at
 [peter-guillam123.github.io/vibecoding-workshop](https://peter-guillam123.github.io/vibecoding-workshop).
 
-The session run by default is now the taster, `slg.html`: 27 slides.
+The session run by default is now the taster, `slg.html`: 28 slides.
 A single hands-on session of about forty minutes, more to try
 afterwards, and a three-slide extra on building beyond Canvas. It began as a cut for the Senior Leadership Group, which is
 where the file name comes from, and the QR code still points at it. It
@@ -64,7 +64,7 @@ pre-flight: the deck itself is the clipboard.
 
 ### 10 December 2026 - Part 5: beyond Canvas
 
-Three slides after the close, on the Hansard Beat Watcher: a tool for
+An opener and three slides before the close, on the Hansard Beat Watcher: a tool for
 reporters built by ordinary Gemini chat inside Google Workspace (a
 Sheet, an Apps Script, an email and a Doc).
 
